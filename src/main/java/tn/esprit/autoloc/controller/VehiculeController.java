@@ -2,9 +2,12 @@ package tn.esprit.autoloc.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -47,5 +50,44 @@ public class VehiculeController {
     @PutMapping("/desaffecter-equipement/{idVehicule}/{idEquipement}")
     public Vehicule desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    // ===================== Partie 1 : Keywords (requêtes dérivées) =====================
+
+    @GetMapping("/statut/{statut}")
+    public List<Vehicule> getVehiculesParStatut(@PathVariable StatutVehicule statut) {
+        return vehiculeService.getVehiculesParStatut(statut);
+    }
+
+    @GetMapping("/categorie/{categorie}/tarif-max/{tarifMax}")
+    public List<Vehicule> getVehiculesParCategorieEtTarifMax(@PathVariable CategorieVehicule categorie,
+                                                             @PathVariable BigDecimal tarifMax) {
+        return vehiculeService.getVehiculesParCategorieEtTarifMax(categorie, tarifMax);
+    }
+
+    @GetMapping("/ville/{ville}")
+    public List<Vehicule> getVehiculesParVille(@PathVariable String ville) {
+        return vehiculeService.getVehiculesParVille(ville);
+    }
+
+    // ===================== Partie 2 : JPQL (@Query) =====================
+
+    @GetMapping("/disponibles")
+    public List<Vehicule> rechercherVehiculesDisponibles(@RequestParam String ville,
+                                                         @RequestParam CategorieVehicule categorie) {
+        return vehiculeService.rechercherVehiculesDisponibles(ville, categorie);
+    }
+
+    @GetMapping("/count/agence/{idAgence}/statut/{statut}")
+    public Long compterVehiculesAgenceParStatut(@PathVariable Long idAgence,
+                                                @PathVariable StatutVehicule statut) {
+        return vehiculeService.compterVehiculesAgenceParStatut(idAgence, statut);
+    }
+
+    // ===================== Partie 3 : SQL natif (nativeQuery = true) =====================
+
+    @GetMapping("/recherche-marque")
+    public List<Vehicule> rechercherParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarque(marque);
     }
 }

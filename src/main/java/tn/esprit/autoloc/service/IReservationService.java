@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.StatutReservation;
 
 import java.util.List;
 
@@ -10,4 +11,10 @@ public interface IReservationService {
     public Reservation getReservationById(Long id);
     public List<Reservation> getAllReservation();
     public Reservation supprimerReservationById(Long id);
+
+    // Partie 2 : JPQL
+    public List<Reservation> getReservationsClientParStatut(Long idClient, StatutReservation statut);
+
+    // Partie 3 : SQL natif
+    public int cloturerReservationsExpirees();
 }

@@ -2,7 +2,9 @@ package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
 import java.util.List;
@@ -40,5 +42,21 @@ public class ReservationServiceImp implements IReservationService {
             reservationRepository.deleteById(id);
         }
         return reservation;
+    }
+
+    // ===================== Partie 2 : JPQL (@Query) =====================
+
+    @Override
+    public List<Reservation> getReservationsClientParStatut(Long idClient, StatutReservation statut) {
+        return reservationRepository.findReservationsClientParStatut(idClient, statut);
+    }
+
+    // ===================== Partie 3 : SQL natif (nativeQuery = true) =====================
+
+    // @Transactional obligatoire : la requête native @Modifying modifie la base
+    @Override
+    @Transactional
+    public int cloturerReservationsExpirees() {
+        return reservationRepository.cloturerReservationsExpirees();
     }
 }

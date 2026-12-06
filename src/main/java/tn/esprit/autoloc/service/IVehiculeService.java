@@ -1,8 +1,10 @@
 package tn.esprit.autoloc.service;
 
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
-import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -14,4 +16,15 @@ public interface IVehiculeService {
     public Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 
+    // Partie 1 : Keywords (requêtes dérivées)
+    public List<Vehicule> getVehiculesParStatut(StatutVehicule statut);
+    public List<Vehicule> getVehiculesParCategorieEtTarifMax(CategorieVehicule categorie, BigDecimal tarifMax);
+    public List<Vehicule> getVehiculesParVille(String ville);
+
+    // Partie 2 : JPQL
+    public List<Vehicule> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie);
+    public Long compterVehiculesAgenceParStatut(Long idAgence, StatutVehicule statut);
+
+    // Partie 3 : SQL natif
+    public List<Vehicule> rechercherParMarque(String marque);
 }

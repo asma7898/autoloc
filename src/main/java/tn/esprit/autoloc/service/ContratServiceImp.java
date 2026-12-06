@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.repository.ContratRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -40,5 +41,12 @@ public class ContratServiceImp implements IContratService {
             contratRepository.deleteById(id);
         }
         return contrat;
+    }
+
+    // ===================== Partie 3 : SQL natif (nativeQuery = true) =====================
+
+    @Override
+    public BigDecimal getTotalPaiementsContrat(Long idContrat) {
+        return contratRepository.calculerTotalPaiementsContrat(idContrat);
     }
 }

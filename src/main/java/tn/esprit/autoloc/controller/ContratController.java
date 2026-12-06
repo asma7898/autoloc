@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.service.IContratService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -37,5 +38,12 @@ public class ContratController {
     @DeleteMapping("/supprimer/{id}")
     public Contrat supprimerContratById(@PathVariable Long id) {
         return contratService.supprimerContratById(id);
+    }
+
+    // ===================== Partie 3 : SQL natif (nativeQuery = true) =====================
+
+    @GetMapping("/{idContrat}/total-paiements")
+    public BigDecimal getTotalPaiementsContrat(@PathVariable Long idContrat) {
+        return contratService.getTotalPaiementsContrat(idContrat);
     }
 }

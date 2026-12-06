@@ -4,11 +4,14 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Service
 @AllArgsConstructor
@@ -66,5 +69,41 @@ public class IVehiculeServiceImp implements IVehiculeService {
             vehiculeRepository.save(vehicule);
         }
         return vehicule;
+    }
+
+    // ===================== Partie 1 : Keywords (requêtes dérivées) =====================
+
+    @Override
+    public List<Vehicule> getVehiculesParStatut(StatutVehicule statut) {
+        return vehiculeRepository.findByStatut(statut);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesParCategorieEtTarifMax(CategorieVehicule categorie, BigDecimal tarifMax) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierLessThanEqual(categorie, tarifMax);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesParVille(String ville) {
+        return vehiculeRepository.findByAgenceVilleOrderByTarifJournalierAsc(ville);
+    }
+
+    // ===================== Partie 2 : JPQL (@Query) =====================
+
+    @Override
+    public List<Vehicule> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie) {
+        return vehiculeRepository.rechercherVehiculesDisponibles(ville, categorie);
+    }
+
+    @Override
+    public Long compterVehiculesAgenceParStatut(Long idAgence, StatutVehicule statut) {
+        return vehiculeRepository.compterVehiculesAgenceParStatut(idAgence, statut);
+    }
+
+    // ===================== Partie 3 : SQL natif (nativeQuery = true) =====================
+
+    @Override
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.rechercherParMarqueNative(marque);
     }
 }
