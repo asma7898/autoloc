@@ -38,4 +38,11 @@ public class ClientController {
     public Client supprimerClientById(@PathVariable Long id) {
         return clientService.supprimerClientById(id);
     }
+
+    // ===================== Atelier JPQL =====================
+
+    @GetMapping("/ville-agence/{ville}")
+    public List<Client> getClientsParVilleAgence(@PathVariable String ville) {
+        return clientService.getClientsParVilleAgence(ville);
+    }
 }

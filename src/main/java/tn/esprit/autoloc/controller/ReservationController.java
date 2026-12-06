@@ -1,11 +1,13 @@
 package tn.esprit.autoloc.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.service.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -43,5 +45,13 @@ public class ReservationController {
     @PutMapping("/cloturer-expirees")
     public int cloturerReservationsExpirees() {
         return reservationService.cloturerReservationsExpirees();
+    }
+
+    // ===================== Atelier JPQL =====================
+
+    @GetMapping("/entre-dates")
+    public List<Reservation> getReservationsEntreDates(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+                                                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return reservationService.getReservationsEntreDates(debut, fin);
     }
 }

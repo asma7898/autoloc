@@ -14,4 +14,7 @@ public interface IContratService {
 
     // Partie 3 : SQL natif
     public BigDecimal getTotalPaiementsContrat(Long idContrat);
+
+    // Atelier JPQL
+    public List<Contrat> getContratsParClient(Long idClient);
 }

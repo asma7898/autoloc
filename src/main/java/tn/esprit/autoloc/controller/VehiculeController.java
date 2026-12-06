@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.controller;
 
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
@@ -8,6 +9,7 @@ import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehiculeService;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -89,5 +91,19 @@ public class VehiculeController {
     @GetMapping("/recherche-marque")
     public List<Vehicule> rechercherParMarque(@RequestParam String marque) {
         return vehiculeService.rechercherParMarque(marque);
+    }
+
+    // ===================== Atelier JPQL =====================
+
+    @GetMapping("/libres-periode")
+    public List<Vehicule> getVehiculesLibresSurPeriode(@RequestParam String ville,
+                                                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+                                                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return vehiculeService.getVehiculesLibresSurPeriode(ville, debut, fin);
+    }
+
+    @GetMapping("/equipement")
+    public List<Vehicule> getVehiculesParEquipement(@RequestParam String libelle) {
+        return vehiculeService.getVehiculesParEquipement(libelle);
     }
 }

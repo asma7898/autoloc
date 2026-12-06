@@ -46,4 +46,11 @@ public class ContratController {
     public BigDecimal getTotalPaiementsContrat(@PathVariable Long idContrat) {
         return contratService.getTotalPaiementsContrat(idContrat);
     }
+
+    // ===================== Atelier JPQL =====================
+
+    @GetMapping("/client/{idClient}")
+    public List<Contrat> getContratsParClient(@PathVariable Long idClient) {
+        return contratService.getContratsParClient(idClient);
+    }
 }

@@ -7,6 +7,7 @@ import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -58,5 +59,12 @@ public class ReservationServiceImp implements IReservationService {
     @Transactional
     public int cloturerReservationsExpirees() {
         return reservationRepository.cloturerReservationsExpirees();
+    }
+
+    // ===================== Atelier JPQL =====================
+
+    @Override
+    public List<Reservation> getReservationsEntreDates(LocalDate debut, LocalDate fin) {
+        return reservationRepository.findReservationsEntreDates(debut, fin);
     }
 }

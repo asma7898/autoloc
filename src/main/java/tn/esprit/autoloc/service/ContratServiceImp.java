@@ -49,4 +49,11 @@ public class ContratServiceImp implements IContratService {
     public BigDecimal getTotalPaiementsContrat(Long idContrat) {
         return contratRepository.calculerTotalPaiementsContrat(idContrat);
     }
+
+    // ===================== Atelier JPQL =====================
+
+    @Override
+    public List<Contrat> getContratsParClient(Long idClient) {
+        return contratRepository.findContratsParClient(idClient);
+    }
 }

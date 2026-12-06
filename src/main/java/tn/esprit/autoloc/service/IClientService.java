@@ -10,4 +10,7 @@ public interface IClientService {
     public Client getClientById(Long id);
     public List<Client> getAllClient();
     public Client supprimerClientById(Long id);
+
+    // Atelier JPQL
+    public List<Client> getClientsParVilleAgence(String ville);
 }

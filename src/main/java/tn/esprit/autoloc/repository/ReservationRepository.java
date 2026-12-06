@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -27,4 +28,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @Query(value = "UPDATE reservation SET statut = 'TERMINEE' " +
             "WHERE statut = 'CONFIRMEE' AND date_fin < CURRENT_DATE", nativeQuery = true)
     int cloturerReservationsExpirees();
+
+    // ===================== Atelier JPQL =====================
+
+    // JPQL 3. Réservations qui commencent entre deux dates, triées par date de début
+    @Query("SELECT r FROM Reservation r WHERE r.dateDebut BETWEEN :debut AND :fin ORDER BY r.dateDebut ASC")
+    List<Reservation> findReservationsEntreDates(@Param("debut") LocalDate debut,
+                                                 @Param("fin") LocalDate fin);
 }

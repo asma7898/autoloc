@@ -8,6 +8,7 @@ import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
@@ -41,4 +42,20 @@ public interface VehiculeRepository extends JpaRepository<Vehicule,Long> {
     // 7. Recherche des véhicules dont la marque contient un mot-clé
     @Query(value = "SELECT * FROM vehicule WHERE marque LIKE CONCAT('%', :marque, '%')", nativeQuery = true)
     List<Vehicule> rechercherParMarqueNative(@Param("marque") String marque);
+
+    // ===================== Atelier JPQL =====================
+
+    // JPQL 1. Véhicules d'une ville libres sur une période (aucune réservation non annulée qui chevauche)
+    @Query("SELECT v FROM Vehicule v WHERE v.agence.ville = :ville " +
+            "AND v.statut <> tn.esprit.autoloc.domain.StatutVehicule.MAINTENANCE " +
+            "AND NOT EXISTS (SELECT r FROM Reservation r WHERE r.vehicule = v " +
+            "AND r.statut <> tn.esprit.autoloc.domain.StatutReservation.ANNULEE " +
+            "AND r.dateDebut <= :fin AND r.dateFin >= :debut)")
+    List<Vehicule> findVehiculesLibresSurPeriode(@Param("ville") String ville,
+                                                 @Param("debut") LocalDate debut,
+                                                 @Param("fin") LocalDate fin);
+
+    // JPQL 2. Véhicules équipés d'un équipement donné (jointure sur la relation ManyToMany)
+    @Query("SELECT v FROM Vehicule v JOIN v.equipements e WHERE e.libelle = :libelle")
+    List<Vehicule> findVehiculesParEquipement(@Param("libelle") String libelle);
 }

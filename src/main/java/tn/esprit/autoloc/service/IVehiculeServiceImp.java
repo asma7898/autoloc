@@ -12,6 +12,7 @@ import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 @Service
 @AllArgsConstructor
@@ -105,5 +106,17 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Vehicule> rechercherParMarque(String marque) {
         return vehiculeRepository.rechercherParMarqueNative(marque);
+    }
+
+    // ===================== Atelier JPQL =====================
+
+    @Override
+    public List<Vehicule> getVehiculesLibresSurPeriode(String ville, LocalDate debut, LocalDate fin) {
+        return vehiculeRepository.findVehiculesLibresSurPeriode(ville, debut, fin);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesParEquipement(String libelle) {
+        return vehiculeRepository.findVehiculesParEquipement(libelle);
     }
 }

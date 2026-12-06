@@ -5,6 +5,7 @@ import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -27,4 +28,9 @@ public interface IVehiculeService {
 
     // Partie 3 : SQL natif
     public List<Vehicule> rechercherParMarque(String marque);
+
+    // Atelier JPQL
+    public List<Vehicule> getVehiculesLibresSurPeriode(String ville, LocalDate debut, LocalDate fin);
+    public List<Vehicule> getVehiculesParEquipement(String libelle);
+
 }

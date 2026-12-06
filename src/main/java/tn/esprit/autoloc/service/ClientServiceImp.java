@@ -41,4 +41,11 @@ public class ClientServiceImp implements IClientService {
         }
         return client;
     }
+
+    // ===================== Atelier JPQL =====================
+
+    @Override
+    public List<Client> getClientsParVilleAgence(String ville) {
+        return clientRepository.findClientsParVilleAgence(ville);
+    }
 }

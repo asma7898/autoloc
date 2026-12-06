@@ -41,4 +41,11 @@ public class PaiementServiceImp implements IPaiementService {
         }
         return paiement;
     }
+
+    // ===================== Atelier JPQL =====================
+
+    @Override
+    public List<Object[]> getTotalParModePaiement() {
+        return paiementRepository.totalParModePaiement();
+    }
 }

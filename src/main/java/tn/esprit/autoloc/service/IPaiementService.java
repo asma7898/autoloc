@@ -10,5 +10,8 @@ public interface IPaiementService {
     public Paiement getPaiementById(Long id);
     public List<Paiement> getAllPaiement();
     public Paiement supprimerPaiementById(Long id);
+
+    // Atelier JPQL
+    public List<Object[]> getTotalParModePaiement();
 }
 

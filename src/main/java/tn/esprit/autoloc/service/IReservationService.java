@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
@@ -17,4 +18,7 @@ public interface IReservationService {
 
     // Partie 3 : SQL natif
     public int cloturerReservationsExpirees();
+
+    // Atelier JPQL
+    public List<Reservation> getReservationsEntreDates(LocalDate debut, LocalDate fin);
 }
