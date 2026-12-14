@@ -1,11 +1,16 @@
 package tn.esprit.autoloc.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IVehiculeService;
 
 import java.math.BigDecimal;
@@ -105,5 +110,19 @@ public class VehiculeController {
     @GetMapping("/equipement")
     public List<Vehicule> getVehiculesParEquipement(@RequestParam String libelle) {
         return vehiculeService.getVehiculesParEquipement(libelle);
+    }
+
+    // ===================== Scénario 1 : DTO =====================
+
+    @Operation(summary = "Scénario 1 - Ajouter un véhicule via VehiculeDTO")
+    @PostMapping("/dto/ajouter")
+    public ResponseEntity<VehiculeDTO> ajouterVehiculeDto(@Valid @RequestBody VehiculeDTO vehiculeDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(vehiculeService.ajouterVehiculeDto(vehiculeDTO));
+    }
+
+    @Operation(summary = "Scénario 1 - Lister les véhicules (VehiculeDTO)")
+    @GetMapping("/dto/all")
+    public List<VehiculeDTO> getAllVehiculesDto() {
+        return vehiculeService.getAllVehiculesDto();
     }
 }

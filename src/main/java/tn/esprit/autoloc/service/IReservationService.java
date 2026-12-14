@@ -2,6 +2,8 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.StatutReservation;
+import tn.esprit.autoloc.dto.ReservationRequestDTO;
+import tn.esprit.autoloc.dto.ReservationResponseDTO;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -21,4 +23,7 @@ public interface IReservationService {
 
     // Atelier JPQL
     public List<Reservation> getReservationsEntreDates(LocalDate debut, LocalDate fin);
+
+    // Scénario 2 : DTO
+    public ReservationResponseDTO ajouterReservationDto(ReservationRequestDTO requestDTO);
 }

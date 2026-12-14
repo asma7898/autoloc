@@ -4,10 +4,14 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.VehiculeDTO;
+import tn.esprit.autoloc.mapper.VehiculeMapper;
+import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.EquipementRepository;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
@@ -21,6 +25,8 @@ public class IVehiculeServiceImp implements IVehiculeService {
     //private VehiculeRepository vehiculeRepository;
     private final VehiculeRepository vehiculeRepository;
     private final EquipementRepository equipementRepository;
+    private final AgenceRepository agenceRepository;
+    private final VehiculeMapper vehiculeMapper;
     @Override
     public Vehicule ajouterVehicule(Vehicule vehicule) {
         return vehiculeRepository.save(vehicule);
@@ -118,5 +124,33 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Vehicule> getVehiculesParEquipement(String libelle) {
         return vehiculeRepository.findVehiculesParEquipement(libelle);
+    }
+
+    // ===================== Scénario 1 : DTO =====================
+
+    @Override
+    @Transactional
+    public VehiculeDTO ajouterVehiculeDto(VehiculeDTO vehiculeDTO) {
+        // 1. DTO -> Entité
+        Vehicule vehicule = vehiculeMapper.toEntity(vehiculeDTO);
+        vehicule.setId(null);
+        // 2. Statut par défaut : un nouveau véhicule est disponible
+        if (vehicule.getStatut() == null) {
+            vehicule.setStatut(StatutVehicule.DISPONIBLE);
+        }
+        // 3. Rattachement à l'agence à partir de son identifiant
+        if (vehiculeDTO.getIdAgence() != null) {
+            Agence agence = agenceRepository.findById(vehiculeDTO.getIdAgence())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Agence introuvable : " + vehiculeDTO.getIdAgence()));
+            vehicule.setAgence(agence);
+        }
+        // 4. Sauvegarde puis Entité -> DTO
+        return vehiculeMapper.toDto(vehiculeRepository.save(vehicule));
+    }
+
+    @Override
+    public List<VehiculeDTO> getAllVehiculesDto() {
+        return vehiculeMapper.toDtoList(vehiculeRepository.findAll());
     }
 }

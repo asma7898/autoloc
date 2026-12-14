@@ -3,6 +3,7 @@ package tn.esprit.autoloc.service;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -32,5 +33,9 @@ public interface IVehiculeService {
     // Atelier JPQL
     public List<Vehicule> getVehiculesLibresSurPeriode(String ville, LocalDate debut, LocalDate fin);
     public List<Vehicule> getVehiculesParEquipement(String libelle);
+
+    // Scénario 1 : DTO
+    public VehiculeDTO ajouterVehiculeDto(VehiculeDTO vehiculeDTO);
+    public List<VehiculeDTO> getAllVehiculesDto();
 
 }
