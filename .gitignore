@@ -35,3 +35,4 @@ build/
 ### Captures du rendu ###
 rendu_scenario1_2_dto/
 rendu_spring_scheduling/
+rendu_spring_aop/
