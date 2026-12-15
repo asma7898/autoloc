@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
@@ -17,7 +19,10 @@ import tn.esprit.autoloc.repository.VehiculeRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+@Slf4j
 @Service
 @AllArgsConstructor
 public class IVehiculeServiceImp implements IVehiculeService {
@@ -152,5 +157,29 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<VehiculeDTO> getAllVehiculesDto() {
         return vehiculeMapper.toDtoList(vehiculeRepository.findAll());
+    }
+
+    // ===================== Spring Scheduling =====================
+
+    private static final DateTimeFormatter FORMAT_DATE =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+    // Question 1 : démarre 5 s après le lancement, puis toutes les 60 s
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        log.info("[Actualisation véhicules] Date/heure : {} | Nombre total de véhicules : {}",
+                LocalDateTime.now().format(FORMAT_DATE), vehicules.size());
+    }
+
+    // Question 3 : tous les lundis à 09h00 (sec min heure jour mois jourSemaine)
+    @Scheduled(cron = "0 0 9 * * MON")
+    public void genererRapportVehicules() {
+        List<Vehicule> vehicules = vehiculeRepository.findAll();
+        int total = vehicules.size();
+        log.info("========== RAPPORT HEBDOMADAIRE DES VÉHICULES ==========");
+        log.info("Nombre total de véhicules : {}", total);
+        log.info("Date de génération        : {}", LocalDateTime.now().format(FORMAT_DATE));
+        log.info("========================================================");
     }
 }
